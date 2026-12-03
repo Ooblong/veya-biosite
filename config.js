@@ -30,32 +30,35 @@ window.VEYA = {
   // ---------- Link cards (shown in this order) ----------
   // title  = main text, detail = small grey line under it
   // url    = where the card goes (opens in a new tab)
-  // photo  = small square image (320px square is plenty)
+  // icon   = line icon shown on the left of the card:
+  //          "camera", "browser", "home", "message", "mail" or "veya" (the Veya dot mark)
+  // photo  = optional small square image, used only if there's no icon
+  //          (delete the icon line to show the photo instead)
   // action: "form" makes the card open the enquiry form instead of a link
   links: [
     {
       title: "Content Creation Portfolio",
       detail: "Photography, visual storytelling and content creation.",
       url: "https://sairahgonzalez.oplex.ai",
-      photo: { src: "images/cards/photo-24.jpg", alt: "Meadow path leading toward mountain peaks" }
+      photo: { src: "images/cards/photo-26.jpg", alt: "Brunch spread with a latte and sourdough on a marble table" }
     },
     {
       title: "Web Design",
       detail: "Custom websites for hotels, cafés and restaurants.",
       url: "https://sairahgonzalez.oplex.ai/web-design",
-      photo: { src: "images/cards/photo-26.jpg", alt: "Brunch spread with a latte and sourdough on a marble table" }
+      photo: { src: "images/cards/site-epsom-stays.jpg", alt: "Epsom Stays website homepage, seen at tablet width" }
     },
     {
       title: "Direct Booking Websites",
       detail: "Branded websites for Airbnb and holiday rental hosts.",
       url: "https://veya.oplex.ai",
-      photo: { src: "images/cards/photo-21.jpg", alt: "Warm-lit lobby lounge with a floating staircase" }
+      photo: { src: "images/cards/site-veya.jpg", alt: "Veya direct booking websites homepage, seen at tablet width" }
     },
     {
       title: "Work With Me",
       detail: "Tell me about your project and the services you need.",
       action: "form",
-      photo: { src: "images/cards/photo-15.jpg", alt: "Lunch on a terrace overlooking a mountain village" }
+      icon: "message"
     }
   ],
 

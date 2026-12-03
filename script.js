@@ -93,6 +93,16 @@
     return url;
   }
 
+  // Line icons a card can show instead of a photo (icon: "message" in config.js)
+  var CARD_ICONS = {
+    camera: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a2.5 2.5 0 0 1 2.5-2.5h3.2l1.8-2.5h8l1.8 2.5H25a2.5 2.5 0 0 1 2.5 2.5v10.5A2.5 2.5 0 0 1 25 25H7a2.5 2.5 0 0 1-2.5-2.5z"/><circle cx="16" cy="17" r="4.5"/><path d="M23 13h.01"/></svg>',
+    browser: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="6.5" width="23" height="19" rx="2.5"/><path d="M4.5 11h23M8 8.75h.01M10.5 8.75h.01M13 8.75h.01M8.5 15h8M8.5 18h6M8.5 21.5h4"/><rect x="19" y="14.5" width="5" height="7.5" rx="1"/></svg>',
+    home: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14.5 16 6l11 8.5"/><path d="M7.5 12.5V25a1 1 0 0 0 1 1h15a1 1 0 0 0 1-1V12.5"/><path d="M13 26v-6.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V26"/></svg>',
+    message: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5h18a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H14l-5.5 4v-4H7A2.5 2.5 0 0 1 4.5 21V11A2.5 2.5 0 0 1 7 8.5z"/><path d="M10.5 14.5h11M10.5 18h7"/></svg>',
+    mail: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="22" height="16" rx="3"/><path d="m6.5 10.5 9.5 7 9.5-7"/></svg>',
+    veya: '<svg viewBox="0 0 21 21" aria-hidden="true"><g fill="currentColor" transform="translate(10.5 10.5) scale(.62) translate(-10.5 -10.5)"><circle cx="10.5" cy="2.39" r="2.39"/><circle cx="16.24" cy="4.76" r="2.39"/><circle cx="18.61" cy="10.5" r="2.39"/><circle cx="16.24" cy="16.24" r="2.39"/><circle cx="10.5" cy="18.61" r="2.39"/><circle cx="4.76" cy="16.24" r="2.39"/><circle cx="2.39" cy="10.5" r="2.39"/><circle cx="4.76" cy="4.76" r="2.39"/></g></svg>'
+  };
+
   var list = $("links");
   (S.links || []).forEach(function (l, i) {
     var li = document.createElement("li");
@@ -123,7 +133,9 @@
     }
     var num = String(i + 1).padStart(2, "0");
     el.innerHTML =
-      '<span class="card__photo">' + (l.photo ? '<img src="' + esc(l.photo.src) + '" alt="' + esc(l.photo.alt) + '" width="76" height="76" loading="lazy" decoding="async">' : "") + "</span>" +
+      (l.icon && CARD_ICONS[l.icon]
+        ? '<span class="card__photo card__photo--icon">' + CARD_ICONS[l.icon] + "</span>"
+        : '<span class="card__photo">' + (l.photo ? '<img src="' + esc(l.photo.src) + '" alt="' + esc(l.photo.alt) + '" width="76" height="76" loading="lazy" decoding="async">' : "") + "</span>") +
       '<span class="card__body"><span class="card__num">' + num + (soon ? '<span class="card__soon">Coming soon</span>' : "") + '</span><span class="card__title">' + esc(l.title) + '</span><span class="card__detail">' + esc(l.detail) + "</span></span>" +
       (isForm ? PLUS : ARROW);
     li.appendChild(el);

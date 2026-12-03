@@ -113,6 +113,16 @@ ul { list-style: none; margin: 0; padding: 0; }
   display: block; width: 100%; height: 100%; object-fit: cover;
   transition: scale .8s var(--ease);
 }
+/* Icon instead of a photo: soft tile with a thin line icon */
+.card__photo--icon {
+  display: grid; place-items: center; color: var(--ink);
+  background: var(--tile); box-shadow: inset 0 0 0 1px var(--line);
+}
+.card__photo--icon svg { width: 52%; height: 52%; transition: scale .6s var(--ease); }
+.card--feature .card__photo--icon {
+  color: var(--bg); background: rgba(249,249,249,.07); box-shadow: inset 0 0 0 1px rgba(249,249,249,.14);
+}
+@media (hover: hover) { .card:hover .card__photo--icon svg { scale: 1.08; } }
 .card__body { min-width: 0; container-type: inline-size; }
 .card__num {
   display: block; font-family: var(--font-ui); font-size: 11px; line-height: 14px;
