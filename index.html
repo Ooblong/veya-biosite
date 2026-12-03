@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Veya · Sairah González</title>
+  <meta name="description" content="Travel & hospitality content creation, photography and website design by Sairah González.">
+  <meta name="theme-color" content="#f9f9f9">
+  <meta property="og:title" content="Veya · Sairah González">
+  <meta property="og:description" content="Helping hospitality brands get discovered & booked.">
+  <meta property="og:image" content="images/portrait.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+
+    <!-- ===== Section 1: Profile ===== -->
+    <header class="profile">
+      <div class="wordmark reveal" aria-label="Veya">
+        <svg class="wordmark__mark" viewBox="0 0 21 21" aria-hidden="true">
+          <g fill="currentColor">
+            <circle cx="10.5" cy="2.39" r="2.39"/><circle cx="16.24" cy="4.76" r="2.39"/>
+            <circle cx="18.61" cy="10.5" r="2.39"/><circle cx="16.24" cy="16.24" r="2.39"/>
+            <circle cx="10.5" cy="18.61" r="2.39"/><circle cx="4.76" cy="16.24" r="2.39"/>
+            <circle cx="2.39" cy="10.5" r="2.39"/><circle cx="4.76" cy="4.76" r="2.39"/>
+          </g>
+        </svg>
+        <span>Veya</span>
+      </div>
+
+      <div class="profile__avatar reveal" id="avatar" role="img" aria-label="Portrait of Sairah González"></div>
+      <h1 class="profile__name reveal" id="name">Sairah González</h1>
+      <p class="profile__role reveal" id="role"></p>
+      <p class="profile__intro reveal" id="intro"></p>
+      <ul class="socials reveal" id="socials" aria-label="Social links"></ul>
+      <div class="email reveal" id="email"></div>
+    </header>
+
+    <!-- ===== Section 2: Link cards ===== -->
+    <nav class="links" aria-label="Links">
+      <ul class="links__list" id="links"></ul>
+    </nav>
+
+    <!-- ===== Section 3: Enquiry form (opens from the Work With Me card) ===== -->
+    <section class="enquire" id="enquire" aria-label="Work with me" inert>
+      <div class="enquire__clip">
+        <form class="form" id="form" novalidate>
+          <fieldset class="form__group">
+            <legend class="form__label">What can I help with?</legend>
+            <div class="chips" id="chips"></div>
+          </fieldset>
+
+          <label class="field">
+            <span class="field__label">Name</span>
+            <input class="field__input" name="name" type="text" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Email</span>
+            <input class="field__input" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Business or property <em>(optional)</em></span>
+            <input class="field__input" name="business" type="text" autocomplete="organization">
+          </label>
+          <label class="field">
+            <span class="field__label">Tell me about your project</span>
+            <textarea class="field__input" name="message" rows="4"></textarea>
+          </label>
+
+          <p class="form__status" id="status" role="status" aria-live="polite"></p>
+          <button class="form__send" type="submit">Send enquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="foot">© <span id="year"></span> Veya</footer>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Local tools and editor settings
+.claude/
+.impeccable/
+.vercel/
+.DS_Store
+Thumbs.db
