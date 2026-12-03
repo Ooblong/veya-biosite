@@ -75,9 +75,15 @@ window.VEYA = {
     email: "sairah.gonzalezz@gmail.com",
     emailSubject: "New enquiry via Veya",
 
-    // Optional: to send enquiries in the background (without opening the
-    // visitor's email app), paste a form-service URL here, e.g. from
-    // Formspree ("https://formspree.io/f/xxxx"). Leave "" to use email.
+    // Web3Forms access key: enquiries are sent straight to your inbox in the
+    // background, no email app needed. Get a free key at https://web3forms.com
+    // (enter the email above; they email you the key) and paste it here.
+    // This key is safe to be public: it can only send enquiries to you.
+    // While this says PLACEHOLDER, the form falls back to opening the visitor's email app.
+    web3formsKey: "3604bab0-0b8d-458e-a31a-68f61f48fa91",
+
+    // Alternative: another form service URL, e.g. Formspree ("https://formspree.io/f/xxxx").
+    // Only used if there's no Web3Forms key. Leave "" if not needed.
     endpoint: "",
 
     // Tick-box options visitors can choose from (they can pick several).

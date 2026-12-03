@@ -73,6 +73,9 @@
             <textarea class="field__input" name="message" rows="4"></textarea>
           </label>
 
+          <!-- Spam trap: hidden from people, bots fill it in -->
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <p class="form__status" id="status" role="status" aria-live="polite"></p>
           <button class="form__send" type="submit">Send enquiry</button>
         </form>

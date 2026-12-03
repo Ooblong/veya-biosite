@@ -207,12 +207,41 @@
     };
     var btn = form.querySelector(".form__send");
 
-    if (F.endpoint && !isPlaceholder(F.endpoint)) {
+    // Spam bots tick the hidden "botcheck" box; real people never see it
+    if (form.elements.botcheck && form.elements.botcheck.checked) return;
+
+    function sendTo(url, payload, isOk) {
       btn.disabled = true; say("Sending…");
-      fetch(F.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(Object.assign({ _subject: F.emailSubject }, data)) })
-        .then(function (r) { if (!r.ok) throw new Error(); form.reset(); say(F.thanks || "Thank you!"); })
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !isOk(j)) throw new Error(); }); })
+        .then(function () {
+          form.reset();
+          form.querySelectorAll(".field.is-invalid").forEach(function (f) { f.classList.remove("is-invalid"); });
+          say(F.thanks || "Thank you!");
+        })
         .catch(function () { say("Sorry, that didn't send. Please email " + F.email + " instead.", true); })
         .then(function () { btn.disabled = false; });
+    }
+
+    // 1) Web3Forms: sends straight to your inbox; "Reply" goes to the visitor
+    if (F.web3formsKey && !isPlaceholder(F.web3formsKey)) {
+      sendTo("https://api.web3forms.com/submit", {
+        access_key: F.web3formsKey,
+        subject: (F.emailSubject || "New enquiry") + " · " + data.name,
+        from_name: "Veya bio site",
+        replyto: data.email,
+        Services: data.services,
+        Name: data.name,
+        Email: data.email,
+        "Business / property": data.business || "—",
+        Message: data.message || "—"
+      }, function (j) { return j.success === true; });
+      return;
+    }
+
+    // 2) Another form service URL (e.g. Formspree)
+    if (F.endpoint && !isPlaceholder(F.endpoint)) {
+      sendTo(F.endpoint, Object.assign({ _subject: F.emailSubject }, data), function () { return true; });
       return;
     }
 
