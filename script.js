@@ -30,8 +30,11 @@
     btn.type = "button";
     btn.className = "copy";
     btn.setAttribute("aria-label", "Copy email address " + address);
-    btn.innerHTML = '<span class="copy__text"><span class="copy__addr">' + esc(address) + '</span><span class="copy__done" aria-hidden="true">Copied!</span></span><span class="copy__icon">' + COPY + "</span>";
-    var icon = btn.querySelector(".copy__icon"), t;
+    // Normal: "address [copy icon]". After a tap: "Copied! ✓" fades in, centred across the whole button
+    btn.innerHTML =
+      '<span class="copy__idle"><span class="copy__addr">' + esc(address) + '</span><span class="copy__icon">' + COPY + "</span></span>" +
+      '<span class="copy__done" aria-hidden="true"><span class="copy__word">Copied!<span class="copy__icon">' + TICK + "</span></span></span>";
+    var t;
     var live = document.createElement("span");
     live.className = "sr-only"; live.setAttribute("role", "status");
     btn.appendChild(live);
@@ -45,9 +48,9 @@
     btn.addEventListener("click", function () {
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(address).catch(fallback);
       else fallback();
-      icon.innerHTML = TICK; btn.classList.add("is-copied"); live.textContent = "Email address copied";
+      btn.classList.add("is-copied"); live.textContent = "Email address copied";
       clearTimeout(t);
-      t = setTimeout(function () { icon.innerHTML = COPY; btn.classList.remove("is-copied"); live.textContent = ""; }, 1600);
+      t = setTimeout(function () { btn.classList.remove("is-copied"); live.textContent = ""; }, 1600);
     });
     return btn;
   }

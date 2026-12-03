@@ -73,21 +73,29 @@ ul { list-style: none; margin: 0; padding: 0; }
 .email { margin-top: -2px; }
 .email:empty { display: none; }
 .copy {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px;
+  position: relative; display: inline-grid; align-items: center; min-height: 44px; padding: 0 4px;
   border: 0; background: none; cursor: copy; color: var(--ink);
   font-family: var(--font-ui); font-size: 15px; letter-spacing: -.02em;
   transition: opacity .2s;
 }
-/* address and "Copied!" share one spot, so nothing shifts when they swap */
-.copy__text { display: grid; }
-.copy__addr, .copy__done { grid-area: 1 / 1; transition: opacity .25s ease; }
-.copy__done { opacity: 0; text-align: center; }
-.copy.is-copied .copy__addr { opacity: 0; }
+/* The normal row ("address + copy icon") and the "Copied! ✓" row sit in the same spot.
+   The button keeps the email's width, so nothing on the page shifts, and each row is
+   centred across that full width, so "Copied! ✓" lands exactly in the middle. */
+.copy__idle, .copy__done {
+  grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: opacity .25s ease;
+}
+.copy__done { opacity: 0; }
+.copy.is-copied .copy__idle { opacity: 0; }
 .copy.is-copied .copy__done { opacity: 1; }
+/* Optical centring: the word "Copied!" sits dead centre and the light tick hangs just
+   to its right, because the eye centres on the word, not on word + tick */
+.copy__word { position: relative; }
+.copy__word .copy__icon { position: absolute; left: calc(100% + 6px); top: 50%; translate: 0 -50%; }
+.copy.is-copied .copy__done .copy__icon { animation: tick-in .3s var(--ease); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.copy__icon { display: grid; width: 14px; height: 14px; }
+.copy__icon { display: grid; flex: none; width: 14px; height: 14px; }
 .copy__icon svg { width: 14px; height: 14px; }
-.copy.is-copied .copy__icon { animation: tick-in .3s var(--ease); }
 @media (hover: hover) { .copy:hover { opacity: .6; } }
 .copy:focus-visible { outline: 1px solid rgba(26, 26, 26, .25); border-radius: 8px; }
 
