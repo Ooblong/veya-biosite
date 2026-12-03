@@ -31,7 +31,7 @@ window.VEYA = {
   // title  = main text, detail = small grey line under it
   // url    = where the card goes (opens in a new tab)
   // icon   = line icon shown on the left of the card:
-  //          "camera", "browser", "home", "message", "mail" or "veya" (the Veya dot mark)
+  //          "camera", "browser", "home", "journal", "message", "mail" or "veya" (the Veya dot mark)
   // photo  = optional small square image, used only if there's no icon
   //          (delete the icon line to show the photo instead)
   // action: "form" makes the card open the enquiry form instead of a link
@@ -53,6 +53,14 @@ window.VEYA = {
       detail: "Branded websites for Airbnb and holiday rental hosts.",
       url: "https://veya.oplex.ai",
       photo: { src: "images/cards/site-veya.jpg", alt: "Veya direct booking websites homepage, seen at tablet width" }
+    },
+    {
+      title: "Blog",
+      detail: "Travel stories, hospitality insights and behind the scenes.",
+      // Replace with the blog's address when it's live (e.g. "https://veya.oplex.ai/blog").
+      // While it says PLACEHOLDER, the card shows "Coming soon" and isn't clickable.
+      url: "PLACEHOLDER_BLOG_URL",
+      icon: "journal"
     },
     {
       title: "Work With Me",
